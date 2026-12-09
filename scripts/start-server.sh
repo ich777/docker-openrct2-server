@@ -1,8 +1,8 @@
 #!/bin/bash
 CUR_V="$(find ${SERVER_DIR} -name openrct2installedv* | cut -d 'v' -f4-)"
 LAT_V="$(wget -qO- https://api.github.com/repos/OpenRCT2/OpenRCT2/releases/latest | grep tag_name | cut -d '"' -f4 | cut -d 'v' -f2)"
-MANUAL="$(find ${SERVER_DIR} -name OpenRCT*-Linux-bookworm-x86_64.tar.gz | sort -V | tail -1 | cut -d '/' -f4)"
-MAN_V="$(find ${SERVER_DIR} -name OpenRCT*-Linux-bookworm-x86_64.tar.gz | sort -V | tail -1 | cut -d '-' -f2- | sed 's/-Linux-bookworm-x86_64.tar.gz//g')"
+MANUAL="$(find ${SERVER_DIR} -name OpenRCT*-Linux-trixie-x86_64.tar.gz | sort -V | tail -1 | cut -d '/' -f4)"
+MAN_V="$(find ${SERVER_DIR} -name OpenRCT*-Linux-trixie-x86_64.tar.gz | sort -V | tail -1 | cut -d '-' -f2- | sed 's/-Linux-trixie-x86_64.tar.gz//g')"
 if [ "${GAME_VERSION}" == "latest" ]; then
 	GAME_VERSION=$LAT_V
 fi
@@ -38,7 +38,7 @@ else
   if [ -z "$CUR_V" ]; then
     echo "---OpenRCT2 not found, downloading!---"
     cd ${SERVER_DIR}
-    if wget -q -nc --show-progress --progress=bar:force:noscroll -O ${SERVER_DIR}/OPENRCT2-v${LAT_V}.tar.gz https://github.com/OpenRCT2/OpenRCT2/releases/download/v${LAT_V}/OpenRCT2-v${LAT_V}-Linux-bookworm-x86_64.tar.gz ; then
+    if wget -q -nc --show-progress --progress=bar:force:noscroll -O ${SERVER_DIR}/OPENRCT2-v${LAT_V}.tar.gz https://github.com/OpenRCT2/OpenRCT2/releases/download/v${LAT_V}/OpenRCT2-v${LAT_V}-Linux-trixie-x86_64.tar.gz ; then
       echo "---Sucessfully downloaded OpenRCT2---"
     else
       echo "---Something went wrong, can't download OpenRCT2, putting container in sleep mode---"
@@ -64,7 +64,7 @@ else
     rm -f ${SERVER_DIR}/openrct2installedv$GAME_VERSION
     cd ${SERVER_DIR}
     rm -rf ${SERVER_DIR}/ORCT2
-    if wget -q -nc --show-progress --progress=bar:force:noscroll -O ${SERVER_DIR}/OPENRCT2-v${LAT_V}.tar.gz https://github.com/OpenRCT2/OpenRCT2/releases/download/v${LAT_V}/OpenRCT2-v${LAT_V}-Linux-bookworm-x86_64.tar.gz ; then
+    if wget -q -nc --show-progress --progress=bar:force:noscroll -O ${SERVER_DIR}/OPENRCT2-v${LAT_V}.tar.gz https://github.com/OpenRCT2/OpenRCT2/releases/download/v${LAT_V}/OpenRCT2-v${LAT_V}-Linux-trixie-x86_64.tar.gz ; then
       echo "---Sucessfully downloaded OpenRCT2---"
     else
       echo "---Something went wrong, can't download OpenRCT2, putting container in sleep mode---"
