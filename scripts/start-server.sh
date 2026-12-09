@@ -190,9 +190,10 @@ chmod -R ${DATA_PERM} ${DATA_DIR}
 echo "---Starting Server---"
 cd ${SERVER_DIR}
 if [ "${LOAD_LAST_AUTOSAVE}" == "true" ]; then
-  if [ -d ${SERVER_DIR}/user-data/save/autosave ]; then
-    echo "---Loading last autosave file---"
-    ${SERVER_DIR}/ORCT2/openrct2-cli host ${SERVER_DIR}/user-data/save/autosave/"$(ls -l ${SERVER_DIR}/user-data/save/autosave/ | awk '{print $9}' | sort | tail -1)" --user-data-path=${SERVER_DIR}/user-data --port ${GAME_PORT} ${GAME_CONFIG}
+  LAST_AUTOSAVE="$(ls -1t ${SERVER_DIR}/user-data/save/autosave/*.sv6 2>/dev/null | head -1)"
+  if [ ! -z "$LAST_AUTOSAVE" ]; then
+    echo "---Loading last autosave file: ${LAST_AUTOSAVE}---"
+    ${SERVER_DIR}/ORCT2/openrct2-cli host "${LAST_AUTOSAVE}" --user-data-path=${SERVER_DIR}/user-data --port ${GAME_PORT} ${GAME_CONFIG}
   else
     echo "---No autosave found, loading save game: ${GAME_SAVE_NAME}---"
     ${SERVER_DIR}/ORCT2/openrct2-cli host ${SERVER_DIR}/saves/${GAME_SAVE_NAME} --user-data-path=${SERVER_DIR}/user-data --port ${GAME_PORT} ${GAME_CONFIG}
