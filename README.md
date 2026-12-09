@@ -13,6 +13,7 @@ Update Notice: If you want to update or downgrade the game simply change the ver
 | GAME_CONFIG | Commandline startup parameters | --password Docker |
 | GAME_VERSION | Preferred game version, set to 'latest' to check on every start if a new version is available | latest |
 | GAME_SAVE_NAME | Savegame to laod | docker.sv6 |
+| LOAD_LAST_AUTOSAVE | Load the last autosave instead of the savegame from 'GAME_SAVE_NAME' | true |
 | ADMIN_NAME | The username that should become an admin if he connects | user |
 | ADMIN_HASH | TThe hash of the admin user (you find it on the client computer in the 'user-data/keys' folder from OpenRCT2 - if nothing is in there try to connect to any server and the game will create the hash, it's the numbers and letters after the username without '-' and without the ending '.pubkey' or just turn on 'log_server_actions' in the 'config.ini' on the server and you'll find it in the logs) | *hash* |
 | UID | User Identifier | 99 |
@@ -20,6 +21,8 @@ Update Notice: If you want to update or downgrade the game simply change the ver
 | GAME_PORT | Port the server will be running on | 11753 |
 
 >**ATTENTION:** The variables ADMIN_NAME & ADMIN_HASH will only work on the first time you enter these, after that you must change it manually in '/SERVER_DIR/user-data/users.json'.
+
+>**ATTENTION:** As long as 'LOAD_LAST_AUTOSAVE' is set to 'true' (default) the variable 'GAME_SAVE_NAME' is ignored as soon as the game created an autosave, delete the folder 'autosave' in '/SERVER_DIR/user-data/save' or set 'LOAD_LAST_AUTOSAVE' to 'false' if you want to start a new game.
 
 
 ## Run example
